@@ -1,3 +1,4 @@
+
 import "./Classes.css";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -51,6 +52,15 @@ export default function Classes() {
 
     fetchClasses();
   }, []);
+
+  // ==========================================
+  // SORT CLASSES BY GRADE LEVEL
+  // ==========================================
+
+  const sortedClasses = [...classes].sort(
+    (a, b) =>
+      Number(a.gradeLevel) - Number(b.gradeLevel)
+  );
 
   // ==========================================
   // ENTER CLASS
@@ -126,7 +136,7 @@ export default function Classes() {
 
       <div className="classes-grid">
 
-        {classes.map((item) => {
+        {sortedClasses.map((item) => {
 
           const image = classImages[item.name];
 
